@@ -1,0 +1,1038 @@
+{
+  "original_query": "female patients with stage 4 breast cancer?",
+  "criteria_breakdown": [
+    {
+      "criterion": "female patients",
+      "type": "demographic",
+      "inclusion": true,
+      "broad_concept": false
+    },
+    {
+      "criterion": "stage 4 breast cancer",
+      "type": "condition",
+      "inclusion": true,
+      "broad_concept": false
+    }
+  ],
+  "concept_resolutions": [
+    {
+      "input_concept": "stage 4 breast cancer",
+      "resolved_concept": "stage 4 breast cancer",
+      "synonyms": [
+        "metastatic breast cancer",
+        "advanced breast cancer",
+        "breast cancer stage IV"
+      ],
+      "included_subtypes": [
+        "metastatic breast cancer"
+      ],
+      "excluded_or_flagged": [],
+      "confidence": 1.0,
+      "mapping_warning": ""
+    }
+  ],
+  "code_mappings": [],
+  "retrieval_plan": {
+    "include_condition_codes": [
+      "C50.919"
+    ],
+    "exclude_condition_codes": [],
+    "observations": [],
+    "age_min": null,
+    "age_max": null,
+    "gender": "female",
+    "exclude_conditions_within_days": null,
+    "require_patient_level": true
+  },
+  "generated_sql": "SELECT DISTINCT\n    p.patient_id,\n    p.birth_date,\n    p.gender,\n    CAST((julianday('2026-06-21') - julianday(p.birth_date)) / 365.25 AS INTEGER) AS age\nFROM patients p\n\nJOIN conditions inc_c ON (\n    inc_c.patient_id = p.patient_id\n    AND inc_c.code IN ('C50.919')\n    AND (inc_c.end_date IS NULL OR inc_c.end_date >= '2026-06-21')\n)\nWHERE LOWER(p.gender) = 'female'",
+  "results": {
+    "total_matching_patients": 80,
+    "breakdown": {
+      "by_gender": {
+        "female": 80
+      },
+      "by_age_band": {
+        "<30": 22,
+        "50-59": 12,
+        "40-49": 18,
+        "60-69": 9,
+        "70+": 9,
+        "30-39": 10
+      }
+    },
+    "patients": [
+      {
+        "patient_id": "P0331",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2022-10-08"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2022-10-08"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0332",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2025-11-09"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2025-11-09"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0333",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2025-07-29"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2025-07-29"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0334",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2023-10-06"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2023-10-06"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0335",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2024-03-04"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2024-03-04"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0336",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2022-04-07"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2022-04-07"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0337",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2024-02-01"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2024-02-01"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0338",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2025-08-15"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2025-08-15"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0339",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2025-04-07"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2025-04-07"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0340",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2023-05-22"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2023-05-22"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0341",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2023-07-12"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2023-07-12"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0342",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2025-05-09"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2025-05-09"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0343",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2024-11-13"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2024-11-13"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0344",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2025-05-28"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2025-05-28"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0345",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2023-12-28"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2023-12-28"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0346",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2022-08-17"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2022-08-17"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0347",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2021-05-03"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2021-05-03"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0348",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2021-09-18"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2021-09-18"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0349",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2021-10-28"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2021-10-28"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0350",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2025-04-10"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2025-04-10"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0351",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2021-10-20"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2021-10-20"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0352",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2021-06-05"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2021-06-05"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0353",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2024-11-24"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2024-11-24"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0354",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2023-09-28"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2023-09-28"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0355",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2024-07-25"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2024-07-25"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0356",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2023-03-27"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2023-03-27"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0357",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2022-10-25"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2022-10-25"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0358",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2024-03-30"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2024-03-30"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0359",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2021-04-06"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2021-04-06"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0360",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2023-06-24"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2023-06-24"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0361",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2025-12-13"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2025-12-13"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0362",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2023-01-10"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2023-01-10"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0363",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2024-07-06"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2024-07-06"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0364",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2024-12-13"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2024-12-13"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0365",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2024-05-01"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2024-05-01"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0366",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2022-12-06"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2022-12-06"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0367",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2024-11-23"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2024-11-23"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0368",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2025-02-06"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2025-02-06"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0369",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2023-01-24"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2023-01-24"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0370",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2025-05-05"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2025-05-05"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0371",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2024-08-07"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2024-08-07"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0372",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2023-12-24"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2023-12-24"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0373",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2024-07-11"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2024-07-11"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0374",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2024-11-08"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2024-11-08"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0375",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2025-03-23"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2025-03-23"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0376",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2025-06-10"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2025-06-10"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0377",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2024-05-16"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2024-05-16"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0378",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2025-11-30"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2025-11-30"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0379",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2022-08-30"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2022-08-30"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0380",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2022-05-10"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "C50.919",
+            "matched_label": "Malignant neoplasm of unspecified site of unspecified female breast",
+            "value": null,
+            "date": "2022-05-10"
+          }
+        ]
+      }
+    ]
+  },
+  "warnings": [
+    "Could not resolve 'stage 4 breast cancer' to any code in vocabulary. Manual mapping required.",
+    "Could not resolve 'metastatic breast cancer' to any code in vocabulary. Manual mapping required.",
+    "Could not resolve 'metastatic breast cancer' to any clinical code. Manual review required."
+  ],
+  "reasoning_trace": [
+    "Step 1: Parsing free-text query into structured criteria.",
+    "  \u2192 2 criterion items extracted.",
+    "Step 2: Expanding broad clinical concepts.",
+    "  \u2192 'stage 4 breast cancer' expanded: 1 included subtypes, confidence=1.00.",
+    "Step 3: Resolving concept names to clinical codes.",
+    "  \u2192 0 codes resolved.",
+    "Step 4: Validating code formats and confidence scores.",
+    "  \u2192 0 valid codes. 1 validation warnings.",
+    "Step 5: Generating structured retrieval plan.",
+    "  \u2192 Plan: 1 inclusion codes, 0 exclusion codes, 0 observation filters.",
+    "Step 6: Compiling SQL from retrieval plan.",
+    "  \u2192 SQL compiled successfully.",
+    "Step 7: Executing query against patient database.",
+    "  \u2192 80 patients matched.",
+    "Step 8: Assembling feasibility report."
+  ]
+}

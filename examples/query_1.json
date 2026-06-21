@@ -1,0 +1,865 @@
+{
+  "original_query": "Find patients aged 40\u201375 with diabetes who had HbA1c > 7.5% in the last 12 months. Exclude patients with end-stage renal disease or dialysis. Summarize the count by gender and age band.",
+  "criteria_breakdown": [
+    {
+      "criterion": "aged 40\u201375",
+      "type": "demographic",
+      "inclusion": true,
+      "broad_concept": false
+    },
+    {
+      "criterion": "diabetes",
+      "type": "condition",
+      "inclusion": true,
+      "broad_concept": true
+    },
+    {
+      "criterion": "HbA1c > 7.5% in the last 12 months",
+      "type": "observation",
+      "inclusion": true,
+      "broad_concept": false
+    },
+    {
+      "criterion": "end-stage renal disease",
+      "type": "condition",
+      "inclusion": false,
+      "broad_concept": true
+    },
+    {
+      "criterion": "dialysis",
+      "type": "procedure",
+      "inclusion": false,
+      "broad_concept": false
+    }
+  ],
+  "concept_resolutions": [
+    {
+      "input_concept": "diabetes",
+      "resolved_concept": "diabetes mellitus",
+      "synonyms": [
+        "diabetes mellitus",
+        "DM",
+        "type 1 diabetes",
+        "type 2 diabetes",
+        "gestational diabetes",
+        "prediabetes"
+      ],
+      "included_subtypes": [
+        "type 1 diabetes",
+        "type 2 diabetes",
+        "prediabetes"
+      ],
+      "excluded_or_flagged": [
+        {
+          "concept": "gestational diabetes",
+          "reason": "Inappropriate for this adult-focused query."
+        }
+      ],
+      "confidence": 0.9,
+      "mapping_warning": ""
+    },
+    {
+      "input_concept": "end-stage renal disease",
+      "resolved_concept": "end-stage renal disease",
+      "synonyms": [
+        "ESRD",
+        "kidney failure",
+        "terminal renal failure"
+      ],
+      "included_subtypes": [],
+      "excluded_or_flagged": [
+        {
+          "concept": "dialysis",
+          "reason": "Although related, not specific to the type of renal disease."
+        }
+      ],
+      "confidence": 1.0,
+      "mapping_warning": ""
+    }
+  ],
+  "code_mappings": [
+    {
+      "system": "ICD-10-CM",
+      "code": "N18.6",
+      "label": "End stage renal disease"
+    },
+    {
+      "system": "SNOMED-CT",
+      "code": "46177005",
+      "label": "End stage renal disease"
+    }
+  ],
+  "retrieval_plan": {
+    "include_condition_codes": [
+      "E11",
+      "E10",
+      "E13",
+      "E14"
+    ],
+    "exclude_condition_codes": [
+      "N18.6"
+    ],
+    "observations": [
+      {
+        "loinc_code": "4548-4",
+        "description": "Hemoglobin A1c",
+        "operator": ">",
+        "value": 7.5,
+        "unit": "%",
+        "within_days": 365
+      }
+    ],
+    "age_min": 40,
+    "age_max": 75,
+    "gender": null,
+    "exclude_conditions_within_days": null,
+    "require_patient_level": true
+  },
+  "generated_sql": "SELECT DISTINCT\n    p.patient_id,\n    p.birth_date,\n    p.gender,\n    CAST((julianday('2026-06-21') - julianday(p.birth_date)) / 365.25 AS INTEGER) AS age\nFROM patients p\n\nJOIN conditions inc_c ON (\n    inc_c.patient_id = p.patient_id\n    AND inc_c.code IN ('E11','E10','E13','E14')\n    AND (inc_c.end_date IS NULL OR inc_c.end_date >= '2026-06-21')\n)\n\nJOIN observations obs_0 ON (\n    obs_0.patient_id = p.patient_id\n    AND obs_0.loinc_code = '4548-4'\n    AND CAST(obs_0.value AS REAL) > 7.5\n    AND obs_0.obs_date >= '2025-06-21'\n)\nWHERE CAST((julianday('2026-06-21') - julianday(p.birth_date)) / 365.25 AS INTEGER) >= 40\n  AND CAST((julianday('2026-06-21') - julianday(p.birth_date)) / 365.25 AS INTEGER) <= 75\n  AND \nNOT EXISTS (\n    SELECT 1 FROM conditions excl_c\n    WHERE excl_c.patient_id = p.patient_id\n      AND excl_c.code IN ('N18.6')\n)",
+  "results": {
+    "total_matching_patients": 27,
+    "breakdown": {
+      "by_gender": {
+        "female": 14,
+        "male": 13
+      },
+      "by_age_band": {
+        "50-59": 5,
+        "70+": 4,
+        "60-69": 11,
+        "40-49": 7
+      }
+    },
+    "patients": [
+      {
+        "patient_id": "P0012",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "E11",
+            "matched_label": "Type 2 diabetes mellitus",
+            "value": null,
+            "date": "2020-04-15"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "E11",
+            "matched_label": "Type 2 diabetes mellitus",
+            "value": null,
+            "date": "2020-04-15"
+          },
+          {
+            "criterion": "Hemoglobin A1c",
+            "matched_code": "4548-4",
+            "matched_label": "Hemoglobin A1c/Hemoglobin.total in Blood",
+            "value": 8.1,
+            "date": "2025-08-26"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0021",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "E10",
+            "matched_label": "Type 1 diabetes mellitus",
+            "value": null,
+            "date": "2018-02-21"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "E10",
+            "matched_label": "Type 1 diabetes mellitus",
+            "value": null,
+            "date": "2018-02-21"
+          },
+          {
+            "criterion": "Hemoglobin A1c",
+            "matched_code": "4548-4",
+            "matched_label": "Hemoglobin A1c/Hemoglobin.total in Blood",
+            "value": 9.1,
+            "date": "2025-07-04"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0037",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "E11",
+            "matched_label": "Type 2 diabetes mellitus",
+            "value": null,
+            "date": "2019-06-19"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "E11",
+            "matched_label": "Type 2 diabetes mellitus",
+            "value": null,
+            "date": "2019-06-19"
+          },
+          {
+            "criterion": "Hemoglobin A1c",
+            "matched_code": "4548-4",
+            "matched_label": "Hemoglobin A1c/Hemoglobin.total in Blood",
+            "value": 10.6,
+            "date": "2025-12-12"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0043",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "E11",
+            "matched_label": "Type 2 diabetes mellitus",
+            "value": null,
+            "date": "2018-12-26"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "E11",
+            "matched_label": "Type 2 diabetes mellitus",
+            "value": null,
+            "date": "2018-12-26"
+          },
+          {
+            "criterion": "Hemoglobin A1c",
+            "matched_code": "4548-4",
+            "matched_label": "Hemoglobin A1c/Hemoglobin.total in Blood",
+            "value": 8.8,
+            "date": "2025-07-09"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0048",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "E11",
+            "matched_label": "Type 2 diabetes mellitus",
+            "value": null,
+            "date": "2018-05-28"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "E11",
+            "matched_label": "Type 2 diabetes mellitus",
+            "value": null,
+            "date": "2018-05-28"
+          },
+          {
+            "criterion": "Hemoglobin A1c",
+            "matched_code": "4548-4",
+            "matched_label": "Hemoglobin A1c/Hemoglobin.total in Blood",
+            "value": 9.9,
+            "date": "2025-10-07"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0059",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "E11",
+            "matched_label": "Type 2 diabetes mellitus",
+            "value": null,
+            "date": "2020-06-04"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "E11",
+            "matched_label": "Type 2 diabetes mellitus",
+            "value": null,
+            "date": "2020-06-04"
+          },
+          {
+            "criterion": "Hemoglobin A1c",
+            "matched_code": "4548-4",
+            "matched_label": "Hemoglobin A1c/Hemoglobin.total in Blood",
+            "value": 9.1,
+            "date": "2025-11-20"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0061",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "E11",
+            "matched_label": "Type 2 diabetes mellitus",
+            "value": null,
+            "date": "2024-05-29"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "E11",
+            "matched_label": "Type 2 diabetes mellitus",
+            "value": null,
+            "date": "2024-05-29"
+          },
+          {
+            "criterion": "Hemoglobin A1c",
+            "matched_code": "4548-4",
+            "matched_label": "Hemoglobin A1c/Hemoglobin.total in Blood",
+            "value": 11.0,
+            "date": "2025-07-06"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0064",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "E11",
+            "matched_label": "Type 2 diabetes mellitus",
+            "value": null,
+            "date": "2019-07-04"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "E11",
+            "matched_label": "Type 2 diabetes mellitus",
+            "value": null,
+            "date": "2019-07-04"
+          },
+          {
+            "criterion": "Hemoglobin A1c",
+            "matched_code": "4548-4",
+            "matched_label": "Hemoglobin A1c/Hemoglobin.total in Blood",
+            "value": 10.5,
+            "date": "2025-06-23"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0066",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "E11",
+            "matched_label": "Type 2 diabetes mellitus",
+            "value": null,
+            "date": "2020-02-29"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "E11",
+            "matched_label": "Type 2 diabetes mellitus",
+            "value": null,
+            "date": "2020-02-29"
+          },
+          {
+            "criterion": "Hemoglobin A1c",
+            "matched_code": "4548-4",
+            "matched_label": "Hemoglobin A1c/Hemoglobin.total in Blood",
+            "value": 9.1,
+            "date": "2025-12-26"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0069",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "E11",
+            "matched_label": "Type 2 diabetes mellitus",
+            "value": null,
+            "date": "2020-04-04"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "E11",
+            "matched_label": "Type 2 diabetes mellitus",
+            "value": null,
+            "date": "2020-04-04"
+          },
+          {
+            "criterion": "Hemoglobin A1c",
+            "matched_code": "4548-4",
+            "matched_label": "Hemoglobin A1c/Hemoglobin.total in Blood",
+            "value": 8.2,
+            "date": "2025-07-19"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0072",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "E11",
+            "matched_label": "Type 2 diabetes mellitus",
+            "value": null,
+            "date": "2023-10-07"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "E11",
+            "matched_label": "Type 2 diabetes mellitus",
+            "value": null,
+            "date": "2023-10-07"
+          },
+          {
+            "criterion": "Hemoglobin A1c",
+            "matched_code": "4548-4",
+            "matched_label": "Hemoglobin A1c/Hemoglobin.total in Blood",
+            "value": 9.2,
+            "date": "2025-06-27"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0082",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "E11",
+            "matched_label": "Type 2 diabetes mellitus",
+            "value": null,
+            "date": "2023-12-08"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "E11",
+            "matched_label": "Type 2 diabetes mellitus",
+            "value": null,
+            "date": "2023-12-08"
+          },
+          {
+            "criterion": "Hemoglobin A1c",
+            "matched_code": "4548-4",
+            "matched_label": "Hemoglobin A1c/Hemoglobin.total in Blood",
+            "value": 10.2,
+            "date": "2025-11-26"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0087",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "E11",
+            "matched_label": "Type 2 diabetes mellitus",
+            "value": null,
+            "date": "2020-08-02"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "E11",
+            "matched_label": "Type 2 diabetes mellitus",
+            "value": null,
+            "date": "2020-08-02"
+          },
+          {
+            "criterion": "Hemoglobin A1c",
+            "matched_code": "4548-4",
+            "matched_label": "Hemoglobin A1c/Hemoglobin.total in Blood",
+            "value": 9.2,
+            "date": "2025-10-11"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0091",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "E11",
+            "matched_label": "Type 2 diabetes mellitus",
+            "value": null,
+            "date": "2020-08-01"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "E11",
+            "matched_label": "Type 2 diabetes mellitus",
+            "value": null,
+            "date": "2020-08-01"
+          },
+          {
+            "criterion": "Hemoglobin A1c",
+            "matched_code": "4548-4",
+            "matched_label": "Hemoglobin A1c/Hemoglobin.total in Blood",
+            "value": 11.0,
+            "date": "2025-11-04"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0109",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "E10",
+            "matched_label": "Type 1 diabetes mellitus",
+            "value": null,
+            "date": "2017-12-23"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "E10",
+            "matched_label": "Type 1 diabetes mellitus",
+            "value": null,
+            "date": "2017-12-23"
+          },
+          {
+            "criterion": "Hemoglobin A1c",
+            "matched_code": "4548-4",
+            "matched_label": "Hemoglobin A1c/Hemoglobin.total in Blood",
+            "value": 9.8,
+            "date": "2025-06-28"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0122",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "E11",
+            "matched_label": "Type 2 diabetes mellitus",
+            "value": null,
+            "date": "2024-05-15"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "E11",
+            "matched_label": "Type 2 diabetes mellitus",
+            "value": null,
+            "date": "2024-05-15"
+          },
+          {
+            "criterion": "Hemoglobin A1c",
+            "matched_code": "4548-4",
+            "matched_label": "Hemoglobin A1c/Hemoglobin.total in Blood",
+            "value": 8.0,
+            "date": "2025-06-30"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0130",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "E11",
+            "matched_label": "Type 2 diabetes mellitus",
+            "value": null,
+            "date": "2019-12-14"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "E11",
+            "matched_label": "Type 2 diabetes mellitus",
+            "value": null,
+            "date": "2019-12-14"
+          },
+          {
+            "criterion": "Hemoglobin A1c",
+            "matched_code": "4548-4",
+            "matched_label": "Hemoglobin A1c/Hemoglobin.total in Blood",
+            "value": 8.3,
+            "date": "2025-10-14"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0136",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "E11",
+            "matched_label": "Type 2 diabetes mellitus",
+            "value": null,
+            "date": "2021-10-02"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "E11",
+            "matched_label": "Type 2 diabetes mellitus",
+            "value": null,
+            "date": "2021-10-02"
+          },
+          {
+            "criterion": "Hemoglobin A1c",
+            "matched_code": "4548-4",
+            "matched_label": "Hemoglobin A1c/Hemoglobin.total in Blood",
+            "value": 7.9,
+            "date": "2025-08-09"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0142",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "E11",
+            "matched_label": "Type 2 diabetes mellitus",
+            "value": null,
+            "date": "2023-02-09"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "E11",
+            "matched_label": "Type 2 diabetes mellitus",
+            "value": null,
+            "date": "2023-02-09"
+          },
+          {
+            "criterion": "Hemoglobin A1c",
+            "matched_code": "4548-4",
+            "matched_label": "Hemoglobin A1c/Hemoglobin.total in Blood",
+            "value": 8.3,
+            "date": "2025-07-07"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0144",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "E11",
+            "matched_label": "Type 2 diabetes mellitus",
+            "value": null,
+            "date": "2020-12-09"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "E11",
+            "matched_label": "Type 2 diabetes mellitus",
+            "value": null,
+            "date": "2020-12-09"
+          },
+          {
+            "criterion": "Hemoglobin A1c",
+            "matched_code": "4548-4",
+            "matched_label": "Hemoglobin A1c/Hemoglobin.total in Blood",
+            "value": 7.9,
+            "date": "2025-07-30"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0145",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "E11",
+            "matched_label": "Type 2 diabetes mellitus",
+            "value": null,
+            "date": "2016-06-06"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "E11",
+            "matched_label": "Type 2 diabetes mellitus",
+            "value": null,
+            "date": "2016-06-06"
+          },
+          {
+            "criterion": "Hemoglobin A1c",
+            "matched_code": "4548-4",
+            "matched_label": "Hemoglobin A1c/Hemoglobin.total in Blood",
+            "value": 10.1,
+            "date": "2025-11-23"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0147",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "E11",
+            "matched_label": "Type 2 diabetes mellitus",
+            "value": null,
+            "date": "2016-09-13"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "E11",
+            "matched_label": "Type 2 diabetes mellitus",
+            "value": null,
+            "date": "2016-09-13"
+          },
+          {
+            "criterion": "Hemoglobin A1c",
+            "matched_code": "4548-4",
+            "matched_label": "Hemoglobin A1c/Hemoglobin.total in Blood",
+            "value": 10.0,
+            "date": "2025-07-10"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0148",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "E11",
+            "matched_label": "Type 2 diabetes mellitus",
+            "value": null,
+            "date": "2020-12-07"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "E11",
+            "matched_label": "Type 2 diabetes mellitus",
+            "value": null,
+            "date": "2020-12-07"
+          },
+          {
+            "criterion": "Hemoglobin A1c",
+            "matched_code": "4548-4",
+            "matched_label": "Hemoglobin A1c/Hemoglobin.total in Blood",
+            "value": 8.9,
+            "date": "2025-06-29"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0159",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "E11",
+            "matched_label": "Type 2 diabetes mellitus",
+            "value": null,
+            "date": "2018-10-24"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "E11",
+            "matched_label": "Type 2 diabetes mellitus",
+            "value": null,
+            "date": "2018-10-24"
+          },
+          {
+            "criterion": "Hemoglobin A1c",
+            "matched_code": "4548-4",
+            "matched_label": "Hemoglobin A1c/Hemoglobin.total in Blood",
+            "value": 8.1,
+            "date": "2025-06-25"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0160",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "E11",
+            "matched_label": "Type 2 diabetes mellitus",
+            "value": null,
+            "date": "2017-10-21"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "E11",
+            "matched_label": "Type 2 diabetes mellitus",
+            "value": null,
+            "date": "2017-10-21"
+          },
+          {
+            "criterion": "Hemoglobin A1c",
+            "matched_code": "4548-4",
+            "matched_label": "Hemoglobin A1c/Hemoglobin.total in Blood",
+            "value": 10.5,
+            "date": "2025-10-18"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0175",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "E11",
+            "matched_label": "Type 2 diabetes mellitus",
+            "value": null,
+            "date": "2021-01-08"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "E11",
+            "matched_label": "Type 2 diabetes mellitus",
+            "value": null,
+            "date": "2021-01-08"
+          },
+          {
+            "criterion": "Hemoglobin A1c",
+            "matched_code": "4548-4",
+            "matched_label": "Hemoglobin A1c/Hemoglobin.total in Blood",
+            "value": 10.3,
+            "date": "2025-07-05"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0176",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "E11",
+            "matched_label": "Type 2 diabetes mellitus",
+            "value": null,
+            "date": "2020-01-31"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "E11",
+            "matched_label": "Type 2 diabetes mellitus",
+            "value": null,
+            "date": "2020-01-31"
+          },
+          {
+            "criterion": "Hemoglobin A1c",
+            "matched_code": "4548-4",
+            "matched_label": "Hemoglobin A1c/Hemoglobin.total in Blood",
+            "value": 9.6,
+            "date": "2025-10-12"
+          }
+        ]
+      }
+    ]
+  },
+  "warnings": [
+    "Could not resolve 'diabetes mellitus' to any code in vocabulary. Manual mapping required.",
+    "Could not resolve 'type 1 diabetes' to any code in vocabulary. Manual mapping required.",
+    "Could not resolve 'type 2 diabetes' to any code in vocabulary. Manual mapping required.",
+    "Could not resolve 'prediabetes' to any code in vocabulary. Manual mapping required.",
+    "Could not resolve 'type 1 diabetes' to any clinical code. Manual review required.",
+    "Could not resolve 'type 2 diabetes' to any clinical code. Manual review required.",
+    "Could not resolve 'prediabetes' to any clinical code. Manual review required."
+  ],
+  "reasoning_trace": [
+    "Step 1: Parsing free-text query into structured criteria.",
+    "  \u2192 5 criterion items extracted.",
+    "Step 2: Expanding broad clinical concepts.",
+    "  \u2192 'diabetes' expanded: 3 included subtypes, confidence=0.90.",
+    "  \u2192 'end-stage renal disease' expanded: 0 included subtypes, confidence=1.00.",
+    "Step 3: Resolving concept names to clinical codes.",
+    "  \u2192 2 codes resolved.",
+    "Step 4: Validating code formats and confidence scores.",
+    "  \u2192 2 valid codes. 3 validation warnings.",
+    "Step 5: Generating structured retrieval plan.",
+    "  \u2192 Plan: 4 inclusion codes, 1 exclusion codes, 1 observation filters.",
+    "Step 6: Compiling SQL from retrieval plan.",
+    "  \u2192 SQL compiled successfully.",
+    "Step 7: Executing query against patient database.",
+    "  \u2192 27 patients matched.",
+    "Step 8: Assembling feasibility report."
+  ]
+}

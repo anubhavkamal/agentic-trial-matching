@@ -1,0 +1,249 @@
+{
+  "concepts": {
+    "type 2 diabetes mellitus": {
+      "label": "Type 2 diabetes mellitus",
+      "icd10cm": ["E11", "E11.0", "E11.1", "E11.2", "E11.3", "E11.4", "E11.5", "E11.6", "E11.7", "E11.8", "E11.9"],
+      "snomed": "44054006",
+      "synonyms": ["T2DM", "NIDDM", "non-insulin dependent diabetes", "adult-onset diabetes"]
+    },
+    "type 1 diabetes mellitus": {
+      "label": "Type 1 diabetes mellitus",
+      "icd10cm": ["E10", "E10.0", "E10.1", "E10.2", "E10.3", "E10.4", "E10.5", "E10.6", "E10.7", "E10.8", "E10.9"],
+      "snomed": "46635009",
+      "synonyms": ["T1DM", "IDDM", "insulin dependent diabetes", "juvenile diabetes"]
+    },
+    "diabetes mellitus unspecified": {
+      "label": "Diabetes mellitus, unspecified",
+      "icd10cm": ["E11.9"],
+      "snomed": "73211009",
+      "synonyms": ["diabetes unspecified", "DM unspecified"]
+    },
+    "gestational diabetes mellitus": {
+      "label": "Gestational diabetes mellitus",
+      "icd10cm": ["O24.419", "O24.410", "O24.414", "O24.415"],
+      "snomed": "11687002",
+      "synonyms": ["gestational diabetes", "pregnancy diabetes", "GDM"]
+    },
+    "secondary diabetes mellitus": {
+      "label": "Other specified diabetes mellitus",
+      "icd10cm": ["E13", "E13.9"],
+      "snomed": "8801005",
+      "synonyms": ["secondary diabetes", "drug-induced diabetes"]
+    },
+    "diabetes with renal complications": {
+      "label": "Type 2 diabetes mellitus with diabetic nephropathy",
+      "icd10cm": ["E11.2", "E11.21", "E11.22", "E11.29"],
+      "snomed": "420279001",
+      "synonyms": ["diabetic nephropathy", "diabetes renal", "diabetes kidney"]
+    },
+    "diabetes with ophthalmic complications": {
+      "label": "Type 2 diabetes mellitus with diabetic retinopathy",
+      "icd10cm": ["E11.3", "E11.31", "E11.311"],
+      "snomed": "420715001",
+      "synonyms": ["diabetic retinopathy", "diabetes eye"]
+    },
+    "diabetes with neurological complications": {
+      "label": "Type 2 diabetes mellitus with diabetic neuropathy",
+      "icd10cm": ["E11.4", "E11.40", "E11.41"],
+      "snomed": "420662003",
+      "synonyms": ["diabetic neuropathy", "diabetes nerve"]
+    },
+    "family history of diabetes": {
+      "label": "Family history of diabetes mellitus",
+      "icd10cm": ["Z83.3"],
+      "snomed": "160303001",
+      "synonyms": ["family hx diabetes", "FH diabetes"]
+    },
+    "pre-diabetes": {
+      "label": "Prediabetes",
+      "icd10cm": ["R73.09"],
+      "snomed": "15777000",
+      "synonyms": ["prediabetes", "impaired glucose tolerance", "borderline diabetes"]
+    },
+    "hemoglobin a1c measurement": {
+      "label": "Hemoglobin A1c/Hemoglobin.total in Blood",
+      "loinc": "4548-4",
+      "synonyms": ["HbA1c", "A1c", "glycated hemoglobin", "glycosylated hemoglobin"]
+    },
+    "end-stage renal disease": {
+      "label": "End stage renal disease",
+      "icd10cm": ["N18.6"],
+      "snomed": "46177005",
+      "synonyms": ["ESRD", "end stage kidney disease", "kidney failure stage 5"]
+    },
+    "chronic kidney disease": {
+      "label": "Chronic kidney disease",
+      "icd10cm": ["N18.9", "N18.1", "N18.2", "N18.3", "N18.4", "N18.5", "N18.6"],
+      "snomed": "709044004",
+      "synonyms": ["CKD", "chronic renal disease", "chronic renal failure", "renal impairment"]
+    },
+    "chronic kidney disease stage 3": {
+      "label": "Chronic kidney disease, stage 3",
+      "icd10cm": ["N18.3"],
+      "snomed": "433146000",
+      "synonyms": ["CKD stage 3", "CKD3"]
+    },
+    "chronic kidney disease stage 4": {
+      "label": "Chronic kidney disease, stage 4",
+      "icd10cm": ["N18.4"],
+      "snomed": "431856006",
+      "synonyms": ["CKD stage 4", "CKD4"]
+    },
+    "dialysis": {
+      "label": "Dependence on renal dialysis",
+      "icd10cm": ["Z99.2"],
+      "snomed": "302497006",
+      "synonyms": ["hemodialysis", "haemodialysis", "peritoneal dialysis", "renal replacement therapy", "RRT"]
+    },
+    "poor kidney function": {
+      "label": "Impaired renal function",
+      "icd10cm": ["N18.9", "N19", "R94.4"],
+      "snomed": "723190009",
+      "synonyms": ["impaired kidney function", "renal dysfunction", "reduced GFR", "low eGFR"]
+    },
+    "egfr measurement": {
+      "label": "Glomerular filtration rate/1.73 sq M.predicted",
+      "loinc": "33914-3",
+      "synonyms": ["eGFR", "estimated GFR", "glomerular filtration rate"]
+    },
+    "serum creatinine": {
+      "label": "Creatinine in Serum or Plasma",
+      "loinc": "2160-0",
+      "synonyms": ["creatinine", "Cr", "serum creatinine"]
+    },
+    "coronary artery disease": {
+      "label": "Coronary artery disease",
+      "icd10cm": ["I25.10", "I25.1", "I25.110", "I25.9"],
+      "snomed": "53741008",
+      "synonyms": ["CAD", "ischaemic heart disease", "coronary heart disease", "CHD"]
+    },
+    "heart failure": {
+      "label": "Heart failure",
+      "icd10cm": ["I50.9", "I50.1", "I50.20", "I50.30", "I50.40"],
+      "snomed": "84114007",
+      "synonyms": ["HF", "congestive heart failure", "CHF", "cardiac failure"]
+    },
+    "atrial fibrillation": {
+      "label": "Atrial fibrillation",
+      "icd10cm": ["I48.91", "I48.0", "I48.11", "I48.19"],
+      "snomed": "49436004",
+      "synonyms": ["AF", "AFib", "a-fib"]
+    },
+    "ischemic heart disease": {
+      "label": "Ischemic heart disease, unspecified",
+      "icd10cm": ["I25.9"],
+      "snomed": "414545008",
+      "synonyms": ["IHD", "ischaemic heart disease"]
+    },
+    "valvular heart disease": {
+      "label": "Nonrheumatic aortic valve disorder, unspecified",
+      "icd10cm": ["I35.9"],
+      "snomed": "368009",
+      "synonyms": ["valve disease", "valvular disease"]
+    },
+    "hypertension": {
+      "label": "Essential (primary) hypertension",
+      "icd10cm": ["I10"],
+      "snomed": "59621000",
+      "synonyms": ["HTN", "high blood pressure", "essential hypertension", "primary hypertension"]
+    },
+    "ischemic stroke": {
+      "label": "Cerebral infarction, unspecified",
+      "icd10cm": ["I63.9", "I63.0", "I63.1", "I63.2", "I63.3", "I63.4", "I63.5"],
+      "snomed": "422504002",
+      "synonyms": ["cerebral infarction", "CVA", "cerebrovascular accident"]
+    },
+    "stroke": {
+      "label": "Stroke, not specified as haemorrhage or infarction",
+      "icd10cm": ["I64", "I63.9"],
+      "snomed": "230690007",
+      "synonyms": ["CVA", "brain attack", "cerebrovascular accident"]
+    },
+    "transient ischemic attack": {
+      "label": "Transient cerebral ischemia, unspecified",
+      "icd10cm": ["G45.9"],
+      "snomed": "266257000",
+      "synonyms": ["TIA", "mini-stroke", "transient ischemic attack"]
+    },
+    "breast cancer": {
+      "label": "Malignant neoplasm of breast",
+      "icd10cm": ["C50.919", "C50.911", "C50.912", "C50.919"],
+      "snomed": "254837009",
+      "synonyms": ["breast carcinoma", "mammary cancer", "breast neoplasm malignant"]
+    },
+    "chemotherapy": {
+      "label": "Antineoplastic chemotherapy",
+      "icd10cm": ["Z79.899"],
+      "snomed": "367336001",
+      "synonyms": ["chemo", "cancer chemotherapy", "cytotoxic therapy", "antineoplastic therapy"]
+    }
+  },
+  "synonyms_index": {
+    "t2dm": "type 2 diabetes mellitus",
+    "niddm": "type 2 diabetes mellitus",
+    "t1dm": "type 1 diabetes mellitus",
+    "iddm": "type 1 diabetes mellitus",
+    "diabetes": "type 2 diabetes mellitus",
+    "dm": "type 2 diabetes mellitus",
+    "gestational diabetes": "gestational diabetes mellitus",
+    "gdm": "gestational diabetes mellitus",
+    "esrd": "end-stage renal disease",
+    "ckd": "chronic kidney disease",
+    "dialysis": "dialysis",
+    "hba1c": "hemoglobin a1c measurement",
+    "a1c": "hemoglobin a1c measurement",
+    "egfr": "egfr measurement",
+    "cad": "coronary artery disease",
+    "hf": "heart failure",
+    "chf": "heart failure",
+    "htn": "hypertension",
+    "afib": "atrial fibrillation",
+    "stroke": "stroke",
+    "tia": "transient ischemic attack",
+    "breast cancer": "breast cancer",
+    "chemotherapy": "chemotherapy",
+    "chemo": "chemotherapy",
+    "poor kidney function": "poor kidney function",
+    "heart disease": "ischemic heart disease",
+    "hypertension": "hypertension"
+  },
+  "hierarchy": {
+    "diabetes mellitus": [
+      "type 1 diabetes mellitus",
+      "type 2 diabetes mellitus",
+      "gestational diabetes mellitus",
+      "secondary diabetes mellitus",
+      "diabetes mellitus unspecified",
+      "diabetes with renal complications",
+      "diabetes with ophthalmic complications",
+      "diabetes with neurological complications",
+      "pre-diabetes"
+    ],
+    "heart disease": [
+      "coronary artery disease",
+      "heart failure",
+      "atrial fibrillation",
+      "ischemic heart disease",
+      "valvular heart disease"
+    ],
+    "kidney disease": [
+      "chronic kidney disease",
+      "end-stage renal disease",
+      "chronic kidney disease stage 3",
+      "chronic kidney disease stage 4",
+      "poor kidney function"
+    ],
+    "chronic kidney disease": [
+      "chronic kidney disease stage 3",
+      "chronic kidney disease stage 4",
+      "end-stage renal disease"
+    ],
+    "stroke": [
+      "ischemic stroke",
+      "transient ischemic attack"
+    ],
+    "cancer": [
+      "breast cancer"
+    ]
+  }
+}

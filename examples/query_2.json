@@ -1,0 +1,1376 @@
+{
+  "original_query": "Find patients over 55 with heart disease and hypertension. Exclude patients who had a stroke in the last 6 months. Return matching patients with supporting evidence.",
+  "criteria_breakdown": [
+    {
+      "criterion": "patients over 55",
+      "type": "demographic",
+      "inclusion": true,
+      "broad_concept": false
+    },
+    {
+      "criterion": "heart disease",
+      "type": "condition",
+      "inclusion": true,
+      "broad_concept": true
+    },
+    {
+      "criterion": "hypertension",
+      "type": "condition",
+      "inclusion": true,
+      "broad_concept": true
+    },
+    {
+      "criterion": "had a stroke in the last 6 months",
+      "type": "temporal",
+      "inclusion": false,
+      "broad_concept": false
+    }
+  ],
+  "concept_resolutions": [
+    {
+      "input_concept": "heart disease",
+      "resolved_concept": "heart disease",
+      "synonyms": [
+        "cardiovascular disease",
+        "coronary artery disease",
+        "ischemic heart disease",
+        "myocardial infarction",
+        "heart failure",
+        "arrhythmias"
+      ],
+      "included_subtypes": [
+        "coronary artery disease",
+        "heart failure",
+        "cardiomyopathy",
+        "valvular heart disease"
+      ],
+      "excluded_or_flagged": [],
+      "confidence": 0.9,
+      "mapping_warning": ""
+    },
+    {
+      "input_concept": "hypertension",
+      "resolved_concept": "hypertension",
+      "synonyms": [
+        "high blood pressure",
+        "elevated blood pressure",
+        "essential hypertension",
+        "secondary hypertension"
+      ],
+      "included_subtypes": [
+        "primary hypertension",
+        "secondary hypertension"
+      ],
+      "excluded_or_flagged": [],
+      "confidence": 1.0,
+      "mapping_warning": ""
+    }
+  ],
+  "code_mappings": [
+    {
+      "system": "ICD-10-CM",
+      "code": "I25.9",
+      "label": "Ischemic heart disease, unspecified"
+    },
+    {
+      "system": "SNOMED-CT",
+      "code": "414545008",
+      "label": "Ischemic heart disease, unspecified"
+    },
+    {
+      "system": "ICD-10-CM",
+      "code": "I25.10",
+      "label": "Coronary artery disease"
+    },
+    {
+      "system": "ICD-10-CM",
+      "code": "I25.1",
+      "label": "Coronary artery disease"
+    },
+    {
+      "system": "ICD-10-CM",
+      "code": "I25.110",
+      "label": "Coronary artery disease"
+    },
+    {
+      "system": "SNOMED-CT",
+      "code": "53741008",
+      "label": "Coronary artery disease"
+    },
+    {
+      "system": "ICD-10-CM",
+      "code": "I50.9",
+      "label": "Heart failure"
+    },
+    {
+      "system": "ICD-10-CM",
+      "code": "I50.1",
+      "label": "Heart failure"
+    },
+    {
+      "system": "ICD-10-CM",
+      "code": "I50.20",
+      "label": "Heart failure"
+    },
+    {
+      "system": "ICD-10-CM",
+      "code": "I50.30",
+      "label": "Heart failure"
+    },
+    {
+      "system": "ICD-10-CM",
+      "code": "I50.40",
+      "label": "Heart failure"
+    },
+    {
+      "system": "SNOMED-CT",
+      "code": "84114007",
+      "label": "Heart failure"
+    },
+    {
+      "system": "ICD-10-CM",
+      "code": "I35.9",
+      "label": "Nonrheumatic aortic valve disorder, unspecified"
+    },
+    {
+      "system": "SNOMED-CT",
+      "code": "368009",
+      "label": "Nonrheumatic aortic valve disorder, unspecified"
+    },
+    {
+      "system": "ICD-10-CM",
+      "code": "I10",
+      "label": "Essential (primary) hypertension"
+    },
+    {
+      "system": "SNOMED-CT",
+      "code": "59621000",
+      "label": "Essential (primary) hypertension"
+    }
+  ],
+  "retrieval_plan": {
+    "include_condition_codes": [
+      "I10",
+      "I25.9",
+      "I25.10",
+      "I25.1",
+      "I25.110",
+      "I50.9",
+      "I50.1",
+      "I50.20",
+      "I50.30",
+      "I50.40"
+    ],
+    "exclude_condition_codes": [],
+    "observations": [],
+    "age_min": 55,
+    "age_max": null,
+    "gender": null,
+    "exclude_conditions_within_days": 180,
+    "require_patient_level": true
+  },
+  "generated_sql": "SELECT DISTINCT\n    p.patient_id,\n    p.birth_date,\n    p.gender,\n    CAST((julianday('2026-06-21') - julianday(p.birth_date)) / 365.25 AS INTEGER) AS age\nFROM patients p\n\nJOIN conditions inc_c ON (\n    inc_c.patient_id = p.patient_id\n    AND inc_c.code IN ('I10','I25.9','I25.10','I25.1','I25.110','I50.9','I50.1','I50.20','I50.30','I50.40')\n    AND (inc_c.end_date IS NULL OR inc_c.end_date >= '2026-06-21')\n)\nWHERE CAST((julianday('2026-06-21') - julianday(p.birth_date)) / 365.25 AS INTEGER) >= 55",
+  "results": {
+    "total_matching_patients": 150,
+    "breakdown": {
+      "by_gender": {
+        "male": 75,
+        "female": 75
+      },
+      "by_age_band": {
+        "70+": 92,
+        "60-69": 43,
+        "50-59": 15
+      }
+    },
+    "patients": [
+      {
+        "patient_id": "P0181",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2023-12-19"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2023-12-19"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0182",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "I50.9",
+            "matched_label": "Heart failure",
+            "value": null,
+            "date": "2022-01-22"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I50.9",
+            "matched_label": "Heart failure",
+            "value": null,
+            "date": "2022-01-22"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2021-09-17"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0183",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2020-01-21"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2020-01-21"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I25.9",
+            "matched_label": "Ischemic heart disease, unspecified",
+            "value": null,
+            "date": "2018-04-20"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0184",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "I50.9",
+            "matched_label": "Heart failure",
+            "value": null,
+            "date": "2024-11-13"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I50.9",
+            "matched_label": "Heart failure",
+            "value": null,
+            "date": "2024-11-13"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2016-12-22"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0185",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "I25.9",
+            "matched_label": "Ischemic heart disease, unspecified",
+            "value": null,
+            "date": "2022-08-07"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I25.9",
+            "matched_label": "Ischemic heart disease, unspecified",
+            "value": null,
+            "date": "2022-08-07"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2022-06-15"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0186",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "I25.9",
+            "matched_label": "Ischemic heart disease, unspecified",
+            "value": null,
+            "date": "2023-10-23"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I25.9",
+            "matched_label": "Ischemic heart disease, unspecified",
+            "value": null,
+            "date": "2023-10-23"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2019-11-15"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0187",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "I25.9",
+            "matched_label": "Ischemic heart disease, unspecified",
+            "value": null,
+            "date": "2023-08-24"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I25.9",
+            "matched_label": "Ischemic heart disease, unspecified",
+            "value": null,
+            "date": "2023-08-24"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2016-08-17"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0188",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "I50.9",
+            "matched_label": "Heart failure",
+            "value": null,
+            "date": "2019-10-28"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I50.9",
+            "matched_label": "Heart failure",
+            "value": null,
+            "date": "2019-10-28"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2019-08-17"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0189",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2018-10-26"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2018-10-26"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0190",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2021-12-28"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2021-12-28"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0191",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2016-06-20"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2016-06-20"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0192",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2022-06-04"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2022-06-04"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0193",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2021-06-04"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2021-06-04"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0194",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2023-09-24"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2023-09-24"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I25.9",
+            "matched_label": "Ischemic heart disease, unspecified",
+            "value": null,
+            "date": "2018-10-28"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0195",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2022-10-23"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2022-10-23"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I50.9",
+            "matched_label": "Heart failure",
+            "value": null,
+            "date": "2021-10-27"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0196",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "I50.9",
+            "matched_label": "Heart failure",
+            "value": null,
+            "date": "2022-02-28"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I50.9",
+            "matched_label": "Heart failure",
+            "value": null,
+            "date": "2022-02-28"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2021-10-13"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0197",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2021-01-18"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2021-01-18"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I25.10",
+            "matched_label": "Coronary artery disease",
+            "value": null,
+            "date": "2021-01-02"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0198",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "I25.9",
+            "matched_label": "Ischemic heart disease, unspecified",
+            "value": null,
+            "date": "2024-11-27"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I25.9",
+            "matched_label": "Ischemic heart disease, unspecified",
+            "value": null,
+            "date": "2024-11-27"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2020-09-11"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0199",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2017-10-17"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2017-10-17"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0200",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2016-04-07"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2016-04-07"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0201",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "I50.9",
+            "matched_label": "Heart failure",
+            "value": null,
+            "date": "2024-07-19"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I50.9",
+            "matched_label": "Heart failure",
+            "value": null,
+            "date": "2024-07-19"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2019-12-19"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0202",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2020-11-03"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2020-11-03"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I25.10",
+            "matched_label": "Coronary artery disease",
+            "value": null,
+            "date": "2019-03-19"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0203",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2020-07-01"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2020-07-01"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0204",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2020-05-04"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2020-05-04"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0205",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "I25.10",
+            "matched_label": "Coronary artery disease",
+            "value": null,
+            "date": "2019-06-14"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I25.10",
+            "matched_label": "Coronary artery disease",
+            "value": null,
+            "date": "2019-06-14"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2017-02-03"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0206",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2018-03-29"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2018-03-29"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0207",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2019-09-29"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2019-09-29"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I25.10",
+            "matched_label": "Coronary artery disease",
+            "value": null,
+            "date": "2019-07-18"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0208",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2022-11-19"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2022-11-19"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I50.9",
+            "matched_label": "Heart failure",
+            "value": null,
+            "date": "2021-09-07"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0209",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2021-09-21"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2021-09-21"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0210",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "I25.10",
+            "matched_label": "Coronary artery disease",
+            "value": null,
+            "date": "2022-02-19"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I25.10",
+            "matched_label": "Coronary artery disease",
+            "value": null,
+            "date": "2022-02-19"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2019-09-21"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0211",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "I25.10",
+            "matched_label": "Coronary artery disease",
+            "value": null,
+            "date": "2024-09-12"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I25.10",
+            "matched_label": "Coronary artery disease",
+            "value": null,
+            "date": "2024-09-12"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2021-04-30"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0212",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2021-11-20"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2021-11-20"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I25.9",
+            "matched_label": "Ischemic heart disease, unspecified",
+            "value": null,
+            "date": "2019-12-02"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0213",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2022-06-06"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2022-06-06"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I50.9",
+            "matched_label": "Heart failure",
+            "value": null,
+            "date": "2018-05-12"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0214",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "I25.9",
+            "matched_label": "Ischemic heart disease, unspecified",
+            "value": null,
+            "date": "2021-07-10"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I25.9",
+            "matched_label": "Ischemic heart disease, unspecified",
+            "value": null,
+            "date": "2021-07-10"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2020-09-14"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0215",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2023-12-03"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2023-12-03"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I25.9",
+            "matched_label": "Ischemic heart disease, unspecified",
+            "value": null,
+            "date": "2018-09-15"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0216",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "I25.9",
+            "matched_label": "Ischemic heart disease, unspecified",
+            "value": null,
+            "date": "2023-11-25"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I25.9",
+            "matched_label": "Ischemic heart disease, unspecified",
+            "value": null,
+            "date": "2023-11-25"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2020-03-26"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0217",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2019-12-25"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2019-12-25"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0218",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "I25.9",
+            "matched_label": "Ischemic heart disease, unspecified",
+            "value": null,
+            "date": "2020-02-29"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I25.9",
+            "matched_label": "Ischemic heart disease, unspecified",
+            "value": null,
+            "date": "2020-02-29"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2018-10-09"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0219",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2023-10-01"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2023-10-01"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0220",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2017-05-17"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2017-05-17"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0221",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2019-04-07"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2019-04-07"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0222",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2018-05-29"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2018-05-29"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0223",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2017-03-26"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2017-03-26"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0224",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "I25.10",
+            "matched_label": "Coronary artery disease",
+            "value": null,
+            "date": "2023-12-18"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I25.10",
+            "matched_label": "Coronary artery disease",
+            "value": null,
+            "date": "2023-12-18"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2018-07-16"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0225",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2017-02-18"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2017-02-18"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0226",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2023-05-01"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2023-05-01"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I50.9",
+            "matched_label": "Heart failure",
+            "value": null,
+            "date": "2022-07-27"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0227",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "I50.9",
+            "matched_label": "Heart failure",
+            "value": null,
+            "date": "2021-03-24"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I50.9",
+            "matched_label": "Heart failure",
+            "value": null,
+            "date": "2021-03-24"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2019-08-11"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0228",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "I50.9",
+            "matched_label": "Heart failure",
+            "value": null,
+            "date": "2024-01-03"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I50.9",
+            "matched_label": "Heart failure",
+            "value": null,
+            "date": "2024-01-03"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2016-06-04"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0229",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "I25.10",
+            "matched_label": "Coronary artery disease",
+            "value": null,
+            "date": "2022-06-17"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I25.10",
+            "matched_label": "Coronary artery disease",
+            "value": null,
+            "date": "2022-06-17"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2021-07-25"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0230",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2022-10-07"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "I10",
+            "matched_label": "Essential (primary) hypertension",
+            "value": null,
+            "date": "2022-10-07"
+          }
+        ]
+      }
+    ]
+  },
+  "warnings": [
+    "Could not resolve 'cardiomyopathy' to any code in vocabulary. Manual mapping required.",
+    "Could not resolve 'primary hypertension' to any code in vocabulary. Manual mapping required.",
+    "Could not resolve 'secondary hypertension' to any code in vocabulary. Manual mapping required.",
+    "Could not resolve 'cardiomyopathy' to any clinical code. Manual review required.",
+    "Could not resolve 'valvular heart disease' to any clinical code. Manual review required.",
+    "Could not resolve 'primary hypertension' to any clinical code. Manual review required.",
+    "Could not resolve 'secondary hypertension' to any clinical code. Manual review required."
+  ],
+  "reasoning_trace": [
+    "Step 1: Parsing free-text query into structured criteria.",
+    "  \u2192 4 criterion items extracted.",
+    "Step 2: Expanding broad clinical concepts.",
+    "  \u2192 'heart disease' expanded: 4 included subtypes, confidence=0.90.",
+    "  \u2192 'hypertension' expanded: 2 included subtypes, confidence=1.00.",
+    "Step 3: Resolving concept names to clinical codes.",
+    "  \u2192 16 codes resolved.",
+    "Step 4: Validating code formats and confidence scores.",
+    "  \u2192 16 valid codes. 4 validation warnings.",
+    "Step 5: Generating structured retrieval plan.",
+    "  \u2192 Plan: 10 inclusion codes, 0 exclusion codes, 0 observation filters.",
+    "Step 6: Compiling SQL from retrieval plan.",
+    "  \u2192 SQL compiled successfully.",
+    "Step 7: Executing query against patient database.",
+    "  \u2192 150 patients matched.",
+    "Step 8: Assembling feasibility report."
+  ]
+}

@@ -1,0 +1,1101 @@
+{
+  "original_query": "Find patients with poor kidney function but no dialysis history.",
+  "criteria_breakdown": [
+    {
+      "criterion": "poor kidney function",
+      "type": "condition",
+      "inclusion": true,
+      "broad_concept": true
+    },
+    {
+      "criterion": "no dialysis history",
+      "type": "procedure",
+      "inclusion": false,
+      "broad_concept": false
+    }
+  ],
+  "concept_resolutions": [
+    {
+      "input_concept": "poor kidney function",
+      "resolved_concept": "chronic kidney disease",
+      "synonyms": [
+        "chronic renal failure",
+        "decreased kidney function",
+        "renal insufficiency"
+      ],
+      "included_subtypes": [
+        "stage 1 chronic kidney disease",
+        "stage 2 chronic kidney disease",
+        "stage 3 chronic kidney disease",
+        "stage 4 chronic kidney disease",
+        "stage 5 chronic kidney disease",
+        "acute kidney injury"
+      ],
+      "excluded_or_flagged": [],
+      "confidence": 0.7,
+      "mapping_warning": "The term 'poor kidney function' is somewhat broad and may encompass various stages of kidney disease. Please verify the specific type or stage of kidney dysfunction for accurate patient identification."
+    }
+  ],
+  "code_mappings": [
+    {
+      "system": "ICD-10-CM",
+      "code": "N18.9",
+      "label": "Chronic kidney disease"
+    },
+    {
+      "system": "ICD-10-CM",
+      "code": "N18.1",
+      "label": "Chronic kidney disease"
+    },
+    {
+      "system": "ICD-10-CM",
+      "code": "N18.2",
+      "label": "Chronic kidney disease"
+    },
+    {
+      "system": "ICD-10-CM",
+      "code": "N18.3",
+      "label": "Chronic kidney disease"
+    },
+    {
+      "system": "ICD-10-CM",
+      "code": "N18.4",
+      "label": "Chronic kidney disease"
+    },
+    {
+      "system": "ICD-10-CM",
+      "code": "N18.5",
+      "label": "Chronic kidney disease"
+    },
+    {
+      "system": "ICD-10-CM",
+      "code": "N18.6",
+      "label": "Chronic kidney disease"
+    },
+    {
+      "system": "SNOMED-CT",
+      "code": "709044004",
+      "label": "Chronic kidney disease"
+    }
+  ],
+  "retrieval_plan": {
+    "include_condition_codes": [
+      "N18.9",
+      "N18.1",
+      "N18.2",
+      "N18.3",
+      "N18.4",
+      "N18.5",
+      "N18.6",
+      "709044004"
+    ],
+    "exclude_condition_codes": [],
+    "observations": [],
+    "age_min": null,
+    "age_max": null,
+    "gender": null,
+    "exclude_conditions_within_days": null,
+    "require_patient_level": true
+  },
+  "generated_sql": "SELECT DISTINCT\n    p.patient_id,\n    p.birth_date,\n    p.gender,\n    CAST((julianday('2026-06-21') - julianday(p.birth_date)) / 365.25 AS INTEGER) AS age\nFROM patients p\n\nJOIN conditions inc_c ON (\n    inc_c.patient_id = p.patient_id\n    AND inc_c.code IN ('N18.9','N18.1','N18.2','N18.3','N18.4','N18.5','N18.6','709044004')\n    AND (inc_c.end_date IS NULL OR inc_c.end_date >= '2026-06-21')\n)",
+  "results": {
+    "total_matching_patients": 99,
+    "breakdown": {
+      "by_gender": {
+        "female": 54,
+        "male": 45
+      },
+      "by_age_band": {
+        "70+": 20,
+        "40-49": 28,
+        "50-59": 27,
+        "60-69": 22,
+        "30-39": 2
+      }
+    },
+    "patients": [
+      {
+        "patient_id": "P0003",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "N18.6",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2021-11-24"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "N18.6",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2021-11-24"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0019",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "N18.6",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2024-12-21"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "N18.6",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2024-12-21"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0022",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "N18.6",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2022-01-29"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "N18.6",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2022-01-29"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0027",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "N18.6",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2024-04-12"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "N18.6",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2024-04-12"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0028",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "N18.6",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2021-05-21"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "N18.6",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2021-05-21"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0029",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "N18.6",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2024-09-09"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "N18.6",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2024-09-09"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0031",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "N18.6",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2022-03-14"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "N18.6",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2022-03-14"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0033",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "N18.6",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2021-10-04"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "N18.6",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2021-10-04"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0035",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "N18.6",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2022-11-16"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "N18.6",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2022-11-16"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0046",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "N18.6",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2023-05-13"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "N18.6",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2023-05-13"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0049",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "N18.6",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2021-04-06"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "N18.6",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2021-04-06"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0056",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "N18.6",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2024-03-26"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "N18.6",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2024-03-26"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0062",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "N18.6",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2022-03-24"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "N18.6",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2022-03-24"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0075",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "N18.6",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2021-04-05"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "N18.6",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2021-04-05"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0078",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "N18.6",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2021-11-03"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "N18.6",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2021-11-03"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0083",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "N18.6",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2021-12-07"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "N18.6",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2021-12-07"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0097",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "N18.6",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2023-07-26"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "N18.6",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2023-07-26"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0098",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "N18.6",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2022-11-05"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "N18.6",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2022-11-05"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0099",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "N18.6",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2024-07-17"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "N18.6",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2024-07-17"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0101",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "N18.6",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2023-12-25"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "N18.6",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2023-12-25"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0108",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "N18.6",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2023-01-19"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "N18.6",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2023-01-19"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0117",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "N18.6",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2024-11-06"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "N18.6",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2024-11-06"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0120",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "N18.6",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2021-10-25"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "N18.6",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2021-10-25"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0128",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "N18.6",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2021-06-25"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "N18.6",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2021-06-25"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0133",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "N18.6",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2024-07-21"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "N18.6",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2024-07-21"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0141",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "N18.6",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2022-09-29"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "N18.6",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2022-09-29"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0143",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "N18.6",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2024-07-11"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "N18.6",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2024-07-11"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0146",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "N18.6",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2024-03-17"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "N18.6",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2024-03-17"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0162",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "N18.6",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2024-12-16"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "N18.6",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2024-12-16"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0168",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "N18.6",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2024-04-07"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "N18.6",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2024-04-07"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0170",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "N18.6",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2022-02-18"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "N18.6",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2022-02-18"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0173",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "N18.6",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2024-05-19"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "N18.6",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2024-05-19"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0178",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "N18.6",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2023-01-23"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "N18.6",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2023-01-23"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0179",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "N18.6",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2022-06-19"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "N18.6",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2022-06-19"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0411",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "N18.3",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2021-11-19"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "N18.3",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2021-11-19"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0412",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "N18.4",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2022-05-11"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "N18.4",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2022-05-11"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0413",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "N18.3",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2021-04-21"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "N18.3",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2021-04-21"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0414",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "N18.3",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2022-11-03"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "N18.3",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2022-11-03"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0415",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "N18.4",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2021-05-01"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "N18.4",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2021-05-01"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0417",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "N18.4",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2022-07-11"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "N18.4",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2022-07-11"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0419",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "N18.9",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2020-11-01"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "N18.9",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2020-11-01"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0420",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "N18.9",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2021-06-18"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "N18.9",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2021-06-18"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0423",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "N18.3",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2021-02-10"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "N18.3",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2021-02-10"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0424",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "N18.3",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2022-08-04"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "N18.3",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2022-08-04"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0428",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "N18.4",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2023-07-17"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "N18.4",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2023-07-17"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0430",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "N18.9",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2023-05-09"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "N18.9",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2023-05-09"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0431",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "N18.4",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2020-11-24"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "N18.4",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2020-11-24"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0433",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "N18.3",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2023-12-13"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "N18.3",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2023-12-13"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0434",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "N18.9",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2020-12-27"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "N18.9",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2020-12-27"
+          }
+        ]
+      },
+      {
+        "patient_id": "P0436",
+        "matched_evidence": [
+          {
+            "criterion": "condition",
+            "matched_code": "N18.9",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2020-05-03"
+          },
+          {
+            "criterion": "condition",
+            "matched_code": "N18.9",
+            "matched_label": "Chronic kidney disease",
+            "value": null,
+            "date": "2020-05-03"
+          }
+        ]
+      }
+    ]
+  },
+  "warnings": [
+    "Could not resolve 'stage 1 chronic kidney disease' to any code in vocabulary. Manual mapping required.",
+    "Could not resolve 'stage 2 chronic kidney disease' to any code in vocabulary. Manual mapping required.",
+    "Could not resolve 'stage 3 chronic kidney disease' to any code in vocabulary. Manual mapping required.",
+    "Could not resolve 'stage 4 chronic kidney disease' to any code in vocabulary. Manual mapping required.",
+    "Could not resolve 'stage 5 chronic kidney disease' to any code in vocabulary. Manual mapping required.",
+    "Could not resolve 'acute kidney injury' to any code in vocabulary. Manual mapping required.",
+    "Low confidence (0.70) for 'poor kidney function': The term 'poor kidney function' is somewhat broad and may encompass various stages of kidney disease. Please verify the specific type or stage of kidney dysfunction for accurate patient identification.",
+    "Could not resolve 'stage 1 chronic kidney disease' to any clinical code. Manual review required.",
+    "Could not resolve 'stage 2 chronic kidney disease' to any clinical code. Manual review required.",
+    "Could not resolve 'stage 3 chronic kidney disease' to any clinical code. Manual review required.",
+    "Could not resolve 'stage 4 chronic kidney disease' to any clinical code. Manual review required.",
+    "Could not resolve 'stage 5 chronic kidney disease' to any clinical code. Manual review required.",
+    "Could not resolve 'acute kidney injury' to any clinical code. Manual review required."
+  ],
+  "reasoning_trace": [
+    "Step 1: Parsing free-text query into structured criteria.",
+    "  \u2192 2 criterion items extracted.",
+    "Step 2: Expanding broad clinical concepts.",
+    "  \u2192 'poor kidney function' expanded: 6 included subtypes, confidence=0.70.",
+    "Step 3: Resolving concept names to clinical codes.",
+    "  \u2192 8 codes resolved.",
+    "Step 4: Validating code formats and confidence scores.",
+    "  \u2192 8 valid codes. 7 validation warnings.",
+    "Step 5: Generating structured retrieval plan.",
+    "  \u2192 Plan: 8 inclusion codes, 0 exclusion codes, 0 observation filters.",
+    "Step 6: Compiling SQL from retrieval plan.",
+    "  \u2192 SQL compiled successfully.",
+    "Step 7: Executing query against patient database.",
+    "  \u2192 99 patients matched.",
+    "Step 8: Assembling feasibility report."
+  ]
+}

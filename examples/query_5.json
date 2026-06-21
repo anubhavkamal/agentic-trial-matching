@@ -1,0 +1,192 @@
+{
+  "original_query": "Find patients with diabetes but exclude gestational diabetes and patients with family history of diabetes only.",
+  "criteria_breakdown": [
+    {
+      "criterion": "diabetes",
+      "type": "condition",
+      "inclusion": true,
+      "broad_concept": true
+    },
+    {
+      "criterion": "gestational diabetes",
+      "type": "condition",
+      "inclusion": false,
+      "broad_concept": true
+    },
+    {
+      "criterion": "family history of diabetes",
+      "type": "condition",
+      "inclusion": false,
+      "broad_concept": true
+    }
+  ],
+  "concept_resolutions": [
+    {
+      "input_concept": "diabetes",
+      "resolved_concept": "diabetes mellitus",
+      "synonyms": [
+        "diabetes mellitus",
+        "type 1 diabetes",
+        "type 2 diabetes",
+        "non-gestational diabetes"
+      ],
+      "included_subtypes": [
+        "type 1 diabetes",
+        "type 2 diabetes"
+      ],
+      "excluded_or_flagged": [
+        {
+          "concept": "gestational diabetes",
+          "reason": "Inappropriate for the query context as gestational diabetes should be excluded."
+        },
+        {
+          "concept": "family history of diabetes",
+          "reason": "Inappropriate for the query context as we want to exclude patients with family history of diabetes only."
+        }
+      ],
+      "confidence": 1.0,
+      "mapping_warning": ""
+    },
+    {
+      "input_concept": "gestational diabetes",
+      "resolved_concept": "gestational diabetes",
+      "synonyms": [
+        "gestational diabetes mellitus",
+        "GDM"
+      ],
+      "included_subtypes": [],
+      "excluded_or_flagged": [
+        {
+          "concept": "diabetes mellitus",
+          "reason": "General term not suitable; includes gestational diabetes."
+        },
+        {
+          "concept": "type 1 diabetes",
+          "reason": "General term not suitable; includes gestational diabetes."
+        },
+        {
+          "concept": "type 2 diabetes",
+          "reason": "General term not suitable; includes gestational diabetes."
+        },
+        {
+          "concept": "prediabetes",
+          "reason": "General term not suitable; includes gestational diabetes."
+        }
+      ],
+      "confidence": 1.0,
+      "mapping_warning": ""
+    },
+    {
+      "input_concept": "family history of diabetes",
+      "resolved_concept": "family history of type 1 diabetes",
+      "synonyms": [
+        "family history of type 2 diabetes",
+        "hereditary diabetes",
+        "genetic predisposition to diabetes"
+      ],
+      "included_subtypes": [
+        "family history of type 1 diabetes",
+        "family history of type 2 diabetes"
+      ],
+      "excluded_or_flagged": [
+        {
+          "concept": "gestational diabetes",
+          "reason": "Inappropriate for this query context."
+        },
+        {
+          "concept": "family history of diabetes type 1",
+          "reason": "Ambiguity in specifying type of diabetes."
+        },
+        {
+          "concept": "family history of diabetes type 2",
+          "reason": "Ambiguity in specifying type of diabetes."
+        }
+      ],
+      "confidence": 0.5,
+      "mapping_warning": "The term 'family history of diabetes' is broad and could encompass type 1, type 2, and gestational diabetes. Clarification is needed to specify relevancy."
+    }
+  ],
+  "code_mappings": [
+    {
+      "system": "ICD-10-CM",
+      "code": "O24.419",
+      "label": "Gestational diabetes mellitus"
+    },
+    {
+      "system": "ICD-10-CM",
+      "code": "O24.410",
+      "label": "Gestational diabetes mellitus"
+    },
+    {
+      "system": "ICD-10-CM",
+      "code": "O24.414",
+      "label": "Gestational diabetes mellitus"
+    },
+    {
+      "system": "ICD-10-CM",
+      "code": "O24.415",
+      "label": "Gestational diabetes mellitus"
+    },
+    {
+      "system": "SNOMED-CT",
+      "code": "11687002",
+      "label": "Gestational diabetes mellitus"
+    }
+  ],
+  "retrieval_plan": {
+    "include_condition_codes": [
+      "diabetes"
+    ],
+    "exclude_condition_codes": [
+      "O24.419",
+      "O24.410",
+      "O24.414",
+      "O24.415",
+      "11687002"
+    ],
+    "observations": [],
+    "age_min": null,
+    "age_max": null,
+    "gender": null,
+    "exclude_conditions_within_days": null,
+    "require_patient_level": true
+  },
+  "generated_sql": "SELECT DISTINCT\n    p.patient_id,\n    p.birth_date,\n    p.gender,\n    CAST((julianday('2026-06-21') - julianday(p.birth_date)) / 365.25 AS INTEGER) AS age\nFROM patients p\n\nJOIN conditions inc_c ON (\n    inc_c.patient_id = p.patient_id\n    AND inc_c.code IN ('diabetes')\n    AND (inc_c.end_date IS NULL OR inc_c.end_date >= '2026-06-21')\n)\nWHERE \nNOT EXISTS (\n    SELECT 1 FROM conditions excl_c\n    WHERE excl_c.patient_id = p.patient_id\n      AND excl_c.code IN ('O24.419','O24.410','O24.414','O24.415','11687002')\n)",
+  "results": {
+    "total_matching_patients": 0,
+    "breakdown": null,
+    "patients": null
+  },
+  "warnings": [
+    "Could not resolve 'diabetes mellitus' to any code in vocabulary. Manual mapping required.",
+    "Could not resolve 'type 1 diabetes' to any code in vocabulary. Manual mapping required.",
+    "Could not resolve 'type 2 diabetes' to any code in vocabulary. Manual mapping required.",
+    "Could not resolve 'family history of type 1 diabetes' to any code in vocabulary. Manual mapping required.",
+    "Could not resolve 'family history of type 1 diabetes' to any code in vocabulary. Manual mapping required.",
+    "Could not resolve 'family history of type 2 diabetes' to any code in vocabulary. Manual mapping required.",
+    "Low confidence (0.50) for 'family history of diabetes': The term 'family history of diabetes' is broad and could encompass type 1, type 2, and gestational diabetes. Clarification is needed to specify relevancy.",
+    "Could not resolve 'type 1 diabetes' to any clinical code. Manual review required.",
+    "Could not resolve 'type 2 diabetes' to any clinical code. Manual review required.",
+    "Could not resolve 'family history of type 1 diabetes' to any clinical code. Manual review required.",
+    "Could not resolve 'family history of type 2 diabetes' to any clinical code. Manual review required."
+  ],
+  "reasoning_trace": [
+    "Step 1: Parsing free-text query into structured criteria.",
+    "  \u2192 3 criterion items extracted.",
+    "Step 2: Expanding broad clinical concepts.",
+    "  \u2192 'diabetes' expanded: 2 included subtypes, confidence=1.00.",
+    "  \u2192 'gestational diabetes' expanded: 0 included subtypes, confidence=1.00.",
+    "  \u2192 'family history of diabetes' expanded: 2 included subtypes, confidence=0.50.",
+    "Step 3: Resolving concept names to clinical codes.",
+    "  \u2192 5 codes resolved.",
+    "Step 4: Validating code formats and confidence scores.",
+    "  \u2192 5 valid codes. 5 validation warnings.",
+    "Step 5: Generating structured retrieval plan.",
+    "  \u2192 Plan: 1 inclusion codes, 5 exclusion codes, 0 observation filters.",
+    "Step 6: Compiling SQL from retrieval plan.",
+    "  \u2192 SQL compiled successfully.",
+    "Step 7: Executing query against patient database.",
+    "  \u2192 0 patients matched.",
+    "Step 8: Assembling feasibility report."
+  ]
+}

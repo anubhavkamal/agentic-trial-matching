@@ -1,0 +1,293 @@
+{
+  "original_query": "Find patients aged 40\u201375 with diabetes who had HbA1c > 7.5% in the last 12 months. Exclude patients with end-stage renal disease or dialysis. Summarize the count by gender and age band.",
+  "criteria_breakdown": [
+    {
+      "criterion": "aged 40\u201375",
+      "type": "demographic",
+      "inclusion": true,
+      "broad_concept": false
+    },
+    {
+      "criterion": "diabetes",
+      "type": "condition",
+      "inclusion": true,
+      "broad_concept": true
+    },
+    {
+      "criterion": "HbA1c > 7.5% in the last 12 months",
+      "type": "observation",
+      "inclusion": true,
+      "broad_concept": false
+    },
+    {
+      "criterion": "end-stage renal disease",
+      "type": "condition",
+      "inclusion": false,
+      "broad_concept": false
+    },
+    {
+      "criterion": "dialysis",
+      "type": "condition",
+      "inclusion": false,
+      "broad_concept": false
+    }
+  ],
+  "concept_resolutions": [
+    {
+      "input_concept": "diabetes",
+      "resolved_concept": "diabetes mellitus",
+      "synonyms": [
+        "DM",
+        "diabetic disorder",
+        "diabetes mellitus"
+      ],
+      "included_subtypes": [
+        "type 1 diabetes mellitus",
+        "type 2 diabetes mellitus",
+        "diabetes mellitus unspecified"
+      ],
+      "excluded_or_flagged": [
+        {
+          "concept": "gestational diabetes mellitus",
+          "reason": "Not implied by generic 'diabetes' without pregnancy context"
+        },
+        {
+          "concept": "family history of diabetes",
+          "reason": "Not an active patient diagnosis"
+        }
+      ],
+      "confidence": 0.82,
+      "mapping_warning": "The term 'diabetes' is broad. Concept set should be clinically reviewed before production use."
+    },
+    {
+      "input_concept": "end-stage renal disease",
+      "resolved_concept": "end-stage renal disease",
+      "synonyms": [
+        "ESRD",
+        "end stage kidney disease"
+      ],
+      "included_subtypes": [
+        "end-stage renal disease"
+      ],
+      "excluded_or_flagged": [],
+      "confidence": 0.97,
+      "mapping_warning": ""
+    },
+    {
+      "input_concept": "dialysis",
+      "resolved_concept": "dialysis",
+      "synonyms": [
+        "hemodialysis",
+        "peritoneal dialysis",
+        "RRT"
+      ],
+      "included_subtypes": [
+        "dialysis"
+      ],
+      "excluded_or_flagged": [],
+      "confidence": 0.96,
+      "mapping_warning": ""
+    }
+  ],
+  "code_mappings": [
+    {
+      "system": "ICD-10-CM",
+      "code": "E10",
+      "label": "Type 1 diabetes mellitus"
+    },
+    {
+      "system": "ICD-10-CM",
+      "code": "E10.0",
+      "label": "Type 1 diabetes mellitus"
+    },
+    {
+      "system": "ICD-10-CM",
+      "code": "E10.1",
+      "label": "Type 1 diabetes mellitus"
+    },
+    {
+      "system": "ICD-10-CM",
+      "code": "E10.2",
+      "label": "Type 1 diabetes mellitus"
+    },
+    {
+      "system": "ICD-10-CM",
+      "code": "E10.3",
+      "label": "Type 1 diabetes mellitus"
+    },
+    {
+      "system": "ICD-10-CM",
+      "code": "E10.4",
+      "label": "Type 1 diabetes mellitus"
+    },
+    {
+      "system": "ICD-10-CM",
+      "code": "E10.5",
+      "label": "Type 1 diabetes mellitus"
+    },
+    {
+      "system": "ICD-10-CM",
+      "code": "E10.6",
+      "label": "Type 1 diabetes mellitus"
+    },
+    {
+      "system": "ICD-10-CM",
+      "code": "E10.7",
+      "label": "Type 1 diabetes mellitus"
+    },
+    {
+      "system": "ICD-10-CM",
+      "code": "E10.8",
+      "label": "Type 1 diabetes mellitus"
+    },
+    {
+      "system": "ICD-10-CM",
+      "code": "E10.9",
+      "label": "Type 1 diabetes mellitus"
+    },
+    {
+      "system": "SNOMED-CT",
+      "code": "46635009",
+      "label": "Type 1 diabetes mellitus"
+    },
+    {
+      "system": "ICD-10-CM",
+      "code": "E11",
+      "label": "Type 2 diabetes mellitus"
+    },
+    {
+      "system": "ICD-10-CM",
+      "code": "E11.0",
+      "label": "Type 2 diabetes mellitus"
+    },
+    {
+      "system": "ICD-10-CM",
+      "code": "E11.1",
+      "label": "Type 2 diabetes mellitus"
+    },
+    {
+      "system": "ICD-10-CM",
+      "code": "E11.2",
+      "label": "Type 2 diabetes mellitus"
+    },
+    {
+      "system": "ICD-10-CM",
+      "code": "E11.3",
+      "label": "Type 2 diabetes mellitus"
+    },
+    {
+      "system": "ICD-10-CM",
+      "code": "E11.4",
+      "label": "Type 2 diabetes mellitus"
+    },
+    {
+      "system": "ICD-10-CM",
+      "code": "E11.5",
+      "label": "Type 2 diabetes mellitus"
+    },
+    {
+      "system": "ICD-10-CM",
+      "code": "E11.6",
+      "label": "Type 2 diabetes mellitus"
+    },
+    {
+      "system": "ICD-10-CM",
+      "code": "E11.7",
+      "label": "Type 2 diabetes mellitus"
+    },
+    {
+      "system": "ICD-10-CM",
+      "code": "E11.8",
+      "label": "Type 2 diabetes mellitus"
+    },
+    {
+      "system": "ICD-10-CM",
+      "code": "E11.9",
+      "label": "Type 2 diabetes mellitus"
+    },
+    {
+      "system": "SNOMED-CT",
+      "code": "44054006",
+      "label": "Type 2 diabetes mellitus"
+    },
+    {
+      "system": "SNOMED-CT",
+      "code": "73211009",
+      "label": "Diabetes mellitus, unspecified"
+    },
+    {
+      "system": "ICD-10-CM",
+      "code": "N18.6",
+      "label": "End stage renal disease"
+    },
+    {
+      "system": "SNOMED-CT",
+      "code": "46177005",
+      "label": "End stage renal disease"
+    },
+    {
+      "system": "ICD-10-CM",
+      "code": "Z99.2",
+      "label": "Dependence on renal dialysis"
+    },
+    {
+      "system": "SNOMED-CT",
+      "code": "302497006",
+      "label": "Dependence on renal dialysis"
+    }
+  ],
+  "retrieval_plan": {
+    "include_condition_codes": [
+      "E11",
+      "E10",
+      "E11.9"
+    ],
+    "exclude_condition_codes": [
+      "N18.6",
+      "Z99.2"
+    ],
+    "observations": [
+      {
+        "loinc_code": "4548-4",
+        "description": "HbA1c > 7.5%",
+        "operator": ">",
+        "value": 7.5,
+        "unit": "%",
+        "within_days": 365
+      }
+    ],
+    "age_min": 40,
+    "age_max": 75,
+    "gender": null,
+    "exclude_conditions_within_days": null,
+    "require_patient_level": false
+  },
+  "generated_sql": "SELECT DISTINCT\n    p.patient_id,\n    p.birth_date,\n    p.gender,\n    CAST((julianday('2026-06-19') - julianday(p.birth_date)) / 365.25 AS INTEGER) AS age\nFROM patients p\n\nJOIN conditions inc_c ON (\n    inc_c.patient_id = p.patient_id\n    AND inc_c.code IN ('E11','E10','E11.9')\n    AND (inc_c.end_date IS NULL OR inc_c.end_date >= '2026-06-19')\n)\n\nJOIN observations obs_0 ON (\n    obs_0.patient_id = p.patient_id\n    AND obs_0.loinc_code = '4548-4'\n    AND CAST(obs_0.value AS REAL) > 7.5\n    AND obs_0.obs_date >= '2025-06-19'\n)\nWHERE CAST((julianday('2026-06-19') - julianday(p.birth_date)) / 365.25 AS INTEGER) >= 40\n  AND CAST((julianday('2026-06-19') - julianday(p.birth_date)) / 365.25 AS INTEGER) <= 75\n  AND \nNOT EXISTS (\n    SELECT 1 FROM conditions excl_c\n    WHERE excl_c.patient_id = p.patient_id\n      AND excl_c.code IN ('N18.6','Z99.2')\n)",
+  "results": {
+    "total_matching_patients": 25,
+    "breakdown": {
+      "by_gender": {
+        "female": 12,
+        "male": 13
+      },
+      "by_age_band": {
+        "50-59": 5,
+        "70+": 4,
+        "60-69": 9,
+        "40-49": 7
+      }
+    },
+    "patients": null
+  },
+  "warnings": [
+    "Could not resolve 'diabetes mellitus unspecified' to any clinical code. Manual review required.",
+    "Could not resolve 'end-stage renal disease' to any clinical code. Manual review required."
+  ],
+  "reasoning_trace": [
+    "Step 1: Criteria parsed (mock).",
+    "Step 3: 29 codes resolved from vocabulary.",
+    "Step 4: 29 valid codes, 2 warnings.",
+    "Step 5-6: Retrieval plan compiled to SQL.",
+    "Step 7: 25 patients matched."
+  ]
+}
